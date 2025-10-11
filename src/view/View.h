@@ -12,6 +12,8 @@ class View {
     public:
     View();
     void render(const Board& board) const;
+    void gameOver() const;
+    void gameStart() const;
 };
 
 

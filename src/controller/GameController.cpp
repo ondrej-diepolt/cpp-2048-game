@@ -12,6 +12,7 @@ GameController::GameController() : running(true) {
 }
 
 void GameController::run() {
+    view.gameStart();
     while (running) {
         view.render(board);
         if (board.isGameWon()) {
@@ -21,7 +22,7 @@ void GameController::run() {
         }
 
         if (board.isGameOver()) {
-            std::cout << "GAME OVER" << std::endl;
+            view.gameOver();
             running = false;
             break;
         }

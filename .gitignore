@@ -29,6 +29,7 @@ _deps/
 *.lib
 *.out
 *.app
+game
 
 # Logs and temporary files
 *.log
