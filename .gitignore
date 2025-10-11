@@ -6,6 +6,7 @@ out/
 # CLion / IntelliJ project files
 .idea/
 *.iml
+.vscode/
 
 # CMake generated files
 CMakeCache.txt
@@ -17,6 +18,7 @@ cmake_install.cmake
 install_manifest.txt
 compile_commands.json
 CTestTestfile.cmake
+_deps/
 
 # Executables and libraries
 *.exe
@@ -26,12 +28,17 @@ CTestTestfile.cmake
 *.a
 *.lib
 *.out
+*.app
 
 # Logs and temporary files
 *.log
 *.tmp
 *.swp
+*~
 
 # OS-specific files
 .DS_Store
 Thumbs.db
+
+#Debug
+valgrind*.log
