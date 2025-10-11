@@ -181,6 +181,11 @@ int Board::getRandomNumber(int max) {
 }
 
 void Board::addRandomTile() {
-    std::pair<int, int> first_num = getRandomFreeTile();
-    grid[first_num.first][first_num.second] = 2;
+    std::pair<int, int> free_tile = getRandomFreeTile();
+    int rng = getRandomNumber(9);
+    if (rng == 6) {
+        grid[free_tile.first][free_tile.second] = 4;
+    } else {
+        grid[free_tile.first][free_tile.second] = 2;
+    }
 }
