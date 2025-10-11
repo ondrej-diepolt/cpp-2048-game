@@ -14,12 +14,19 @@ GameController::GameController() : running(true) {
 void GameController::run() {
     while (running) {
         view.render(board);
-
-        handleInput();
+        if (board.isGameWon()) {
+            std::cout << "Game Won" << std::endl;
+            running = false;
+            break;
+        }
 
         if (board.isGameOver()) {
+            std::cout << "GAME OVER" << std::endl;
             running = false;
+            break;
         }
+
+        handleInput();
     }
 
 }
@@ -28,9 +35,21 @@ void GameController::handleInput() {
     char input;
     std::cin >> input;
 
-    if (input == 'q' || input == 'Q') {
-        running = false;
+    switch (input) {
+        case 'w': case 'W':
+            board.move(Direction::UP);
+            break;
+        case 's': case 'S':
+            board.move(Direction::DOWN);
+            break;
+        case 'a': case 'A':
+            board.move(Direction::LEFT);
+            break;
+        case 'd': case 'D':
+            board.move(Direction::RIGHT);
+            break;
+        case 'q': case 'Q':
+            running = false;
+            break;
     }
-
-    //TODO
 }

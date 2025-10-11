@@ -13,11 +13,71 @@ Board::Board() : gen(rd()), score(0) {
         }
     }
 
-    std::pair<int, int> first_num = getRandomTile();
-    grid[first_num.first][first_num.second] = 2;
-    std::pair<int, int> second_num = getRandomTile();
-    grid[second_num.first][second_num.second] = 2;
+    addRandomTile();
+    addRandomTile();
 }
+
+void Board::move(Direction dir) {
+
+    switch (dir) {
+        case Direction::UP:
+            break;
+        case Direction::DOWN:
+            break;
+        case Direction::LEFT:
+            break;
+        case Direction::RIGHT:
+            moveRight();
+            break;
+    }
+
+    addRandomTile();
+}
+
+void Board::moveRight() {
+    compressRight();
+    mergeRight();
+    compressRight();
+}
+
+void Board::compressRight() {
+    for (int row = 0; row < SIZE; row++) {
+        int temp[SIZE] = {0};
+        int pos = SIZE - 1;
+
+        for (int col = SIZE - 1; col >= 0; col--) {
+            if (grid[row][col] != 0) {
+                temp[pos--] = grid[row][col];
+            }
+        }
+
+        for (int col = 0; col < SIZE; col++) {
+            grid[row][col] = temp[col];
+        }
+    }
+}
+
+void Board::mergeRight() {
+    for (int row = 0; row < SIZE; row++) {
+        for (int col = SIZE - 1; col > 0; col--) {
+            if (grid[row][col] != 0 && grid[row][col] == grid[row][col - 1]) {
+                score += grid[row][col];
+
+                grid[row][col] = grid[row][col] + grid[row][col - 1];
+                grid[row][col - 1] = 0;
+
+                if (grid[row][col] == 2048) {
+                    bool gameWon = true;
+                }
+
+            }
+        }
+    }
+}
+
+
+
+
 
 int Board::getCell(int row, int col) const {
     return grid[row][col];
@@ -52,7 +112,11 @@ bool Board::isGameOver() const {
     return true;
 }
 
-std::pair<int,int> Board::getRandomTile() {
+bool Board::isGameWon() const {
+    return gameWon;
+}
+
+std::pair<int,int> Board::getRandomFreeTile() {
     int row, col;
     do {
         row = getRandomNumber(SIZE - 1);
@@ -65,4 +129,9 @@ std::pair<int,int> Board::getRandomTile() {
 int Board::getRandomNumber(int max) {
     std::uniform_int_distribution<> dist(0, max);
     return dist(gen);
+}
+
+void Board::addRandomTile() {
+    std::pair<int, int> first_num = getRandomFreeTile();
+    grid[first_num.first][first_num.second] = 2;
 }

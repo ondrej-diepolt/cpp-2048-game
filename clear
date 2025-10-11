@@ -1,0 +1,29 @@
+[33mcommit be556e05400bd2cff7570c7e2df9da6e7245dc9d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m
+Author: Ondřej Diepolt - notebook <diepoond@cvut.cz>
+Date:   Sat Oct 11 16:02:43 2025 +0200
+
+    View render method, Board class update, rng
+
+[33mcommit 1ec234456d6882d3a7b151e7c555b04e116c4389[m
+Author: Ondřej Diepolt - notebook <diepoond@cvut.cz>
+Date:   Sat Oct 11 12:47:46 2025 +0200
+
+    MVC architecture, GameController class added
+
+[33mcommit f707eda62764417af6fd54d732110f5a4c11ab31[m
+Author: Ondřej Diepolt - notebook <diepoond@cvut.cz>
+Date:   Wed Oct 1 16:24:27 2025 +0200
+
+    Remove .idea directory from repository and add to .gitignore
+
+[33mcommit d4a3ba812aa56735a5aa9f45c5af278b122e9eeb[m
+Author: Ondřej Diepolt - notebook <diepoond@cvut.cz>
+Date:   Wed Oct 1 16:22:57 2025 +0200
+
+    added gitignore
+
+[33mcommit 3b63e713038bdc8b384483ef819fd2e624f1b432[m
+Author: Ondřej Diepolt - notebook <diepoond@cvut.cz>
+Date:   Wed Oct 1 16:20:25 2025 +0200
+
+    first commit
