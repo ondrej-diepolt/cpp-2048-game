@@ -4,6 +4,7 @@
 
 #include "Board.h"
 #include <random>
+#include <cstring>
 
 Board::Board() : gen(rd()), score(0) {
 
@@ -18,6 +19,12 @@ Board::Board() : gen(rd()), score(0) {
 }
 
 void Board::move(Direction dir) {
+    int temp[SIZE][SIZE];
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            temp[i][j] = grid[i][j];
+        }
+    }
 
     switch (dir) {
         case Direction::UP:
@@ -42,7 +49,10 @@ void Board::move(Direction dir) {
             break;
     }
 
-    addRandomTile();
+    if (std::memcmp(temp, grid, sizeof(temp)) != 0) {
+        addRandomTile();
+    }
+
 }
 
 void Board::moveRight() {
@@ -117,8 +127,6 @@ void Board::rotateCounterClockwise() {
         }
     }
 }
-
-
 
 int Board::getCell(int row, int col) const {
     return grid[row][col];
