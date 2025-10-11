@@ -39,6 +39,8 @@ public:
     void moveRight();
     void compressRight();
     void mergeRight();
+    void rotateClockwise();
+    void rotateCounterClockwise();
 
 
     bool isGameOver() const;

@@ -21,10 +21,21 @@ void Board::move(Direction dir) {
 
     switch (dir) {
         case Direction::UP:
+            rotateClockwise();
+            moveRight();
+            rotateCounterClockwise();
             break;
         case Direction::DOWN:
+            rotateCounterClockwise();
+            moveRight();
+            rotateClockwise();
             break;
         case Direction::LEFT:
+            rotateCounterClockwise();
+            rotateCounterClockwise();
+            moveRight();
+            rotateCounterClockwise();
+            rotateCounterClockwise();
             break;
         case Direction::RIGHT:
             moveRight();
@@ -75,7 +86,37 @@ void Board::mergeRight() {
     }
 }
 
+void Board::rotateClockwise() {
+    int temp[SIZE][SIZE];
 
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            temp[j][SIZE - 1 - i] = grid[i][j];
+        }
+    }
+
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            grid[i][j] = temp[i][j];
+        }
+    }
+}
+
+void Board::rotateCounterClockwise() {
+    int temp[SIZE][SIZE];
+
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            temp[SIZE - 1 - j][i] = grid[i][j];
+        }
+    }
+
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            grid[i][j] = temp[i][j];
+        }
+    }
+}
 
 
 
