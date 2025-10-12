@@ -59,6 +59,11 @@ void View::render(const Board& board) const {
 
 }
 
+void View::invalidInput() const{
+    std::cout << "Invalid input" << "\n";
+    std::cout << "Use WASD for movements" << "\n";
+}
+
 void View::gameStart()const {
     std::cout << "\n";
     std::cout << " .─────.   .────.      .───.    .─────. "  << "\n";

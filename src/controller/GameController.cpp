@@ -52,5 +52,8 @@ void GameController::handleInput() {
         case 'q': case 'Q':
             running = false;
             break;
+        default:
+            view.invalidInput();
+
     }
 }

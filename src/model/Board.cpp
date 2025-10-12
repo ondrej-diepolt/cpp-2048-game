@@ -88,7 +88,7 @@ void Board::mergeRight() {
                 grid[row][col - 1] = 0;
 
                 if (grid[row][col] == 2048) {
-                    bool gameWon = true;
+                    gameWon = true;
                 }
 
             }
