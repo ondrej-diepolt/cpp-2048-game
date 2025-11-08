@@ -1,13 +1,17 @@
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 4.00)
 project(CPP_2048)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(CPP_2048 src/main.cpp
+add_executable(CPP_2048
+        src/main.cpp
         src/controller/GameController.cpp
-        src/controller/GameController.h
         src/model/Board.cpp
-        src/model/Board.h
         src/view/View.cpp
-        src/view/View.h
+)
+
+add_executable(run_tests
+        tests/test_board.cpp
+        tests/catch.cpp
+        src/model/Board.cpp
 )

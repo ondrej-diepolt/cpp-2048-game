@@ -30,7 +30,6 @@ public:
     int getCell(int row, int col) const;
     int getSize() const;
     int getScore() const;
-    int getGrid() const;
     bool isGameWon() const;
     void addRandomTile();
 
@@ -46,6 +45,11 @@ public:
     bool isGameOver() const;
     int getRandomNumber(int max);
     std::pair<int,int> getRandomFreeTile();
+
+    //Methods for testing
+    void setCell(int row, int col, int value);
+    void setGrid(int newGrid[4][4]);
+    void clearGrid();
 
 };
 

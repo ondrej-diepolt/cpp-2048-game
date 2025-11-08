@@ -189,3 +189,23 @@ void Board::addRandomTile() {
         grid[free_tile.first][free_tile.second] = 2;
     }
 }
+
+void Board::setCell(int row, int col, int value) {
+    grid[row][col] = value;
+}
+
+void Board::setGrid(int newGrid[4][4]) {
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            grid[i][j] = newGrid[i][j];
+        }
+    }
+}
+
+void Board::clearGrid() {
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            grid[i][j] = 0;
+        }
+    }
+}

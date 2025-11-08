@@ -5,10 +5,7 @@
 #include "GameController.h"
 
 
-GameController::GameController() : running(true) {
-    Board board;
-    View view;
-
+GameController::GameController() : running(true), board(), view() {
 }
 
 void GameController::run() {
