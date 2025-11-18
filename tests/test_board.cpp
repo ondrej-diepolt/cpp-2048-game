@@ -183,21 +183,10 @@ TEST_CASE("Complete move operation - UP", "[board]") {
 
     board.move(Direction::UP);
 
-    // First column:
     REQUIRE(board.getCell(0, 0) == 4);
-    REQUIRE(board.getCell(1, 0) == 0);
-
-    // Second column
     REQUIRE(board.getCell(0, 1) == 4);
-    REQUIRE(board.getCell(1, 1) == 0);
-
-    // Third column
     REQUIRE(board.getCell(0, 2) == 2);
-    REQUIRE(board.getCell(1, 2) == 0);
-
-    // Last column
     REQUIRE(board.getCell(0, 3) == 2);
-    REQUIRE(board.getCell(1, 3) == 0);
 }
 
 // Test move DOWN
@@ -222,7 +211,7 @@ TEST_CASE("Complete move operation - DOWN", "[board]") {
     // Row 2 checks (second from the bottom)
     REQUIRE(board.getCell(2, 0) == 4);
     REQUIRE(board.getCell(2, 1) == 4);
-    REQUIRE(board.getCell(2, 2) == 0);
+    // 2,2 could be 0 or newly spawned tile
     REQUIRE(board.getCell(2, 3) == 2);
 
     // bottom row
@@ -231,4 +220,53 @@ TEST_CASE("Complete move operation - DOWN", "[board]") {
     REQUIRE(board.getCell(3, 2) == 2);
     REQUIRE(board.getCell(3, 3) == 4);
 
+}
+
+// Test not adding tile after move where board does not change
+TEST_CASE("Move adds tile only when board changes", "[board]") {
+    Board board;
+    board.clearGrid();
+
+    SECTION("Board change -> Add tile") {
+        int testGrid[4][4] = {
+            {2, 0, 0, 0},
+            {0, 0, 0, 0},
+            {0, 0, 0, 0},
+            {0, 0, 0, 0}
+        };
+        board.setGrid(testGrid);
+
+        board.move(Direction::RIGHT);
+
+        int countAfter = 0;
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (board.getCell(i, j) != 0) countAfter++;
+            }
+        }
+
+        REQUIRE(countAfter == 2);
+    }
+
+    SECTION("Board no-change -> Do not add tile") {
+        int testGrid[4][4] = {
+            {0, 0, 0, 2},
+            {0, 0, 0, 0},
+            {0, 0, 0, 0},
+            {0, 0, 0, 0}
+        };
+        board.setGrid(testGrid);
+
+        board.move(Direction::RIGHT);
+
+        int countAfter = 0;
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                if (board.getCell(i, j) != 0) countAfter++;
+            }
+        }
+
+        REQUIRE(countAfter == 1);
+        REQUIRE(board.getCell(0, 3) == 2);
+    }
 }
