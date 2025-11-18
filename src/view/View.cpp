@@ -13,6 +13,15 @@ View::View() {
 void View::render(const Board& board) const {
     int size = board.getSize();
 
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
+
+    std::cout << std::endl;
+    std::cout << "Score: " << board.getScore() << "\n\n";
+
     size_t max_length = 0;
     for (int i = 0; i < size; i++) {
         for (int j = 0; j < size; j++) {

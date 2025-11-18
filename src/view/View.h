@@ -5,11 +5,10 @@
 #ifndef CPP_2048_VIEW_H
 #define CPP_2048_VIEW_H
 #include "../model/Board.h"
-#include <iostream>
 
 
 class View {
-    public:
+public:
     View();
     void render(const Board& board) const;
     void invalidInput() const;
