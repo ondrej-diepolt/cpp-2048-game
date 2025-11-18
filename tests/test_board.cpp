@@ -199,3 +199,36 @@ TEST_CASE("Complete move operation - UP", "[board]") {
     REQUIRE(board.getCell(0, 3) == 2);
     REQUIRE(board.getCell(1, 3) == 0);
 }
+
+// Test move DOWN
+TEST_CASE("Complete move operation - DOWN", "[board]") {
+    Board board;
+    board.clearGrid();
+
+    // 2  0  0  2         0  0  0  0
+    // 2  4  2  0    ->   0  0  0  0
+    // 8  2  0  2         4  4  0  2
+    // 8  0  0  2         16  2  2  4
+    int testGrid[4][4] = {
+        {2, 0, 0, 2},
+        {2, 4, 2, 0},
+        {8, 2, 0, 2},
+        {8, 0, 0, 2}
+    };
+    board.setGrid(testGrid);
+
+    board.move(Direction::DOWN);
+
+    // Row 2 checks (second from the bottom)
+    REQUIRE(board.getCell(2, 0) == 4);
+    REQUIRE(board.getCell(2, 1) == 4);
+    REQUIRE(board.getCell(2, 2) == 0);
+    REQUIRE(board.getCell(2, 3) == 2);
+
+    // bottom row
+    REQUIRE(board.getCell(3, 0) == 16);
+    REQUIRE(board.getCell(3, 1) == 2);
+    REQUIRE(board.getCell(3, 2) == 2);
+    REQUIRE(board.getCell(3, 3) == 4);
+
+}
