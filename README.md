@@ -9,6 +9,9 @@
 
 ## 1. Popis projektu
 
+Projekt se zaměřuje na implemetaci známé hry 2048 v jazyce C++ a byl vypracován v rámci předmětu B6B36PCC na Fakultě elektrotechnické ČVUT.
+
+
 ---
 
 ## 2. Řešené algoritmy
