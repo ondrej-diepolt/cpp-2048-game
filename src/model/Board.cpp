@@ -166,13 +166,17 @@ bool Board::isGameWon() const {
 }
 
 std::pair<int,int> Board::getRandomFreeTile() {
-    int row, col;
-    do {
-        row = getRandomNumber(SIZE - 1);
-        col = getRandomNumber(SIZE - 1);
-    } while (grid[row][col] != 0);
+    std::vector<std::pair<int,int>> freeTiles;
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            if (grid[i][j] == 0) {
+                freeTiles.push_back({i, j});
+            }
+        }
+    }
 
-    return std::make_pair(row, col);
+    int randomIndex = getRandomNumber(freeTiles.size() - 1);
+    return freeTiles[randomIndex];
 }
 
 int Board::getRandomNumber(int max) {

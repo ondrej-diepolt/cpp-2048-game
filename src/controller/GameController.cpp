@@ -3,6 +3,7 @@
 //
 
 #include "GameController.h"
+#include "iostream"
 
 
 GameController::GameController() : running(true), board(), view() {
