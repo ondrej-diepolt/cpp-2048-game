@@ -240,15 +240,20 @@ CPP_2048/
 
 ### 4.1 Požadavky
 
+- **C++20 kompilátor** (GCC, Clang, MSVC nebo jiný)
+- **CMake** verze 3.0 nebo vyšší
+
+**Poznámka:** Program NENÍ implementován v raw módu z důvodu omezení zadání - nelze používat nepřenosné knihovny (POSIX). Proto je nutné po každém tahu stisknout **ENTER**.
+
 ### 4.2 Kompilace
 ```bash
 mkdir build
 cd build
 cmake ..
-make
+make      # Na Windows: cmake --build .
 ```
 
-### 4.3 Spuštění
+### 4.3 Spuštění hry
 ```bash
 # Spuštění hry
 ./CPP_2048
@@ -257,10 +262,8 @@ make
 ./CPP_2048 --help
 ```
 
-### 4.4 Kompilace a spuštění testů
+### 4.4 Spuštění testů
 ```bash
-cd build
-make run_tests
 ./run_tests
 ```
 
