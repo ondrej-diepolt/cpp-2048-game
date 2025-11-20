@@ -274,9 +274,22 @@ make      # Na Windows: cmake --build .
 ### `--help` nebo `-h`
 Zobrazí nápovědu s ovládáním hry a popisem pravidel.
 
-**Příklad:**
+**Použití:**
 ```bash
 ./CPP_2048 --help
+```
+
+**Výstup:**
+```
+2048 Game
+Merge block with same value using movement controls
+Win by achieving block with value 2048
+Controls:
+  W/w - Move up
+  S/s - Move down
+  A/a - Move left
+  D/d - Move right
+  Q/q - Quit game
 ```
 
 ---
@@ -285,57 +298,170 @@ Zobrazí nápovědu s ovládáním hry a popisem pravidel.
 
 Hra není dělána v RAW módu z důvodů limitace zadání práce, kde je výslovně řečeno: 
 "Nepoužívá váš kód nepřenosné knihovny (Například POSIX, Win32, filesystem)"
-### Herní ovládání
+
+### 6.1 Herní ovládání
+
+Po spuštění programu se zobrazí úvodní logo a prázdná herní deska s dvěma náhodnými políčky (2 nebo 4).
+
+**Ovládací klávesy:**
 - `W` / `w` - Pohyb nahoru
 - `S` / `s` - Pohyb dolů
 - `A` / `a` - Pohyb doleva
 - `D` / `d` - Pohyb doprava
 - `Q` / `q` - Ukončení hry
 
-### Herní pravidla
+**Po každém zadání klávesy musíte stisknout ENTER.**
+
+### 6.2 Herní pravidla
+
+#### Cíl hry
+Dosáhnout políčka s hodnotou **2048**.
+
+#### Základní pravidla
+
+1. **Pohyb políček:**
+   - Při každém tahu se všechna políčka posouvají v daném směru až na okraj desky
+   - Políčka se posouvají co nejdál, dokud nenarazí na okraj nebo jiné políčko
+
+2. **Slučování:**
+   - Pokud se při pohybu setkají dvě políčka **se stejnou hodnotou**, sloučí se do jednoho
+   - Sloučené políčko má **dvojnásobnou hodnotu** (např. 2 + 2 = 4)
+   - Při každém sloučení se **přičítá skóre** (hodnota sloučeného políčka)
+   - V jednom tahu se každé políčko může sloučit **pouze jednou**
+
+3. **Nové políčko:**
+   - Po každém **platném tahu** (kdy se deska změní) se přidá nové náhodné políčko
+   - 90% šance na hodnotu **2**
+   - 10% šance na hodnotu **4**
+   - Pokud tah není možný (deska se nezmění), nové políčko se nepřidá
+
+4. **Konec hry:**
+   - **Výhra:** Dosažení políčka s hodnotou 2048
+   - **Prohra:** Deska je plná a není možné provést žádný platný tah (žádné slučování není možné)
+
+#### Příklad hry
+```
+Počáteční stav:
+|  2 |  0 |  0 |  0 |
+|  0 |  0 |  0 |  0 |
+|  0 |  0 |  0 |  0 |
+|  2 |  0 |  0 |  0 |
+
+Po pohybu nahoru (W):
+|  4 |  0 |  0 |  0 |    (2+2 sloučeno, skóre +2)
+|  0 |  0 |  0 |  0 |
+|  0 |  0 |  2 |  0 |    (přidáno náhodné políčko)
+|  0 |  0 |  0 |  0 |
+
+Po pohybu doprava (D):
+|  0 |  0 |  0 |  4 |
+|  0 |  0 |  0 |  0 |
+|  0 |  0 |  0 |  2 |
+|  0 |  0 |  2 |  0 |    (přidáno náhodné políčko)
+```
+
+### 6.3 Tipy pro hráče
+
+- Snažte se udržovat vysoké hodnoty v jednom rohu desky
+- Je důležité soustředit se hlavně na spojování nejmenších dílů
+- Plánovejte několik tahů dopředu, aby na Boardu vždy bylo co nejméně vyšších políček, která nemohou být ihned spojená
 
 ## 7. Testování
 
 ### 7.1 Přístup k testování
-Program je testován pomocí **Catch2 frameworku** pro unit testy. Testy pokrývají základní funkčnost třídy `Board`.
+Program je testován pomocí **Catch2 frameworku** pro unit testy. Testy pokrývají základní funkčnost třídy `Board` a ověřují správnost implementovaných algoritmů.
 
-### 7.2 Seznam testů
+Všechny testy jsou spustitelné příkazem:
+```bash
+./run_tests
+```
 
-1. **Board initialization** - Test inicializace herní desky
-   - Ověřuje správnou velikost boardu, počáteční skóre a 2 náhodné políčka
+### 7.2 Popis testů
 
-2. **Rotate clockwise** - Test rotace po směru hodinových ručiček
+Program obsahuje **10 automatických testů**, které ověřují následující funkčnost:
 
-3. **Compress right** - Test komprese políček doprava
+#### 1. Board initialization
+- Ověřuje správnou inicializaci: velikost 4×4, skóre = 0, flag výhry = false
+- Kontroluje přítomnost přesně 2 náhodných políček na začátku hry
 
-4. **Merge right** - Test slučování stejných hodnot
+#### 2. Rotate clockwise
+- Testuje rotaci desky o 90° po směru hodinových ručiček
+- Ověřuje správné přemapování pozic podle vzorce `temp[j][SIZE-1-i] = grid[i][j]`
 
-5. **Game won when 2048 reached** - Test výherní kondice
+#### 3. Compress right
+- Testuje posun nenulových hodnot doprava bez slučování
+- Vstup: `[2, 0, 0, 4]` → Výstup: `[0, 0, 2, 4]`
 
-6. **Game over - full board, no moves** - Test prohry
+#### 4. Merge right - same values
+- Testuje slučování sousedních stejných hodnot
+- Vstup: `[0, 0, 2, 2]` → Výstup: `[0, 0, 0, 4]`
+- Ověřuje správné přičtení skóre (+2 body)
 
-7. **Game not over - moves available** - Test kdy hra není u konce
+#### 5. Game won when 2048 reached
+- Testuje detekci výhry při dosažení hodnoty 2048
+- Vstup: `[0, 0, 1024, 1024]` → Po sloučení: flag `gameWon = true`
 
-8. **Complete move operation - UP** - Test celého pohybu nahoru
+#### 6. Game over - full board, no moves
+- Testuje detekci prohry na plné desce
+- Používá šachovnicový vzor (2,4,2,4...), který znemožňuje jakékoliv sloučení
 
-9. **Complete move operation - DOWN** - Test celého pohybu dolů
+#### 7. Game not over - moves available
+- **Sekce A:** Hra pokračuje, pokud existuje prázdné políčko
+- **Sekce B:** Hra pokračuje, pokud lze sloučit sousední políčka
 
-10. **Move adds tile only when board changes** - Test přidání políčka
+#### 8. Complete move operation - UP
+- Testuje kompletní pohyb nahoru včetně rotace, komprese a slučování
+- Ověřuje správné sloučení políček ve sloupcích
+
+#### 9. Complete move operation - DOWN
+- Testuje kompletní pohyb dolů
+- Ověřuje správné chování při složitějších konfiguracích (více sloučení)
+
+#### 10. Move adds tile only when board changes
+- **Sekce A:** Nové políčko se přidá, pokud se deska změní
+- **Sekce B:** Nové políčko se NEPŘIDÁ, pokud se deska nezmění (neplatný tah)
 
 ### 7.3 Výsledky testování
 
+**Unit testy:**
 ```
-**Memory leak check (Valgrind):**
+All tests passed (10 test cases)
+```
+
+**Pokrytí:**
+- ✓ Inicializace a základní operace
+- ✓ Rotace a transformace desky
+- ✓ Komprese a slučování políček
+- ✓ Detekce výhry/prohry
+- ✓ Validace tahů
+
+**Kontrola paměti (Valgrind):**
 ```bash
 valgrind --leak-check=full ./CPP_2048
 ```
-Výsledek: no memory leaks
+**Výsledek:**
+```
+All heap blocks were freed -- no leaks are possible
+ERROR SUMMARY: 0 errors from 0 contexts
+```
+✓ Žádné memory leaky
 
 
 
 ## 8. Známé problémy a omezení
 
+### 8.1 Raw mód
+Program **není implementován v raw módu** terminálu z důvodu omezení zadání (nelze používat knihovny POSIX, Win32). Proto je nutné po každém tahu potvrdit vstup klávesou **ENTER**, což mírně snižuje plynulost hry.
 
+**Možné řešení:** V budoucnu by bylo možné implementovat raw mód pro Unix systémy jako volitelnou funkci přes podmíněnou kompilaci.
+
+### 8.2 Testování na Windows
+Program byl primárně vyvíjen a testován na **Unix/Linux** systému. I když využívá pouze standardní C++ knihovny, důkladné testování na Windows nebylo provedeno.
+
+### 8.3 Možná vylepšení
+- **Barevné políčka** - různé barvy pro různé hodnoty (např. pomocí ANSI escape sekvencí)
+- **Historie tahů** - možnost vrátit více tahů zpět (undo)
+- **Uložení hry** - ukládání a načítání rozehrané hry ze souboru
 ---
 
 ## 9. Použité zdroje
