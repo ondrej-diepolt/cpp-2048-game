@@ -101,41 +101,138 @@ Hra končí prohrou pouze pokud:
 
 ### 2.4 Generování náhodných políček
 
----
+Po každém platném tahu (kdy se stav desky změní) se na náhodné volné políčko přidá nové číslo. Nové políčko se **nepřidává**, pokud se deska nezměnila (při pokusu o tah, který není možný).
 
+**Algoritmus `getRandomFreeTile()`:**
+1. Projde celou herní desku (4×4 = 16 políček)
+2. Do vektoru `freeTiles` uloží souřadnice všech volných políček (hodnota == 0)
+3. Vygeneruje náhodný index v rozsahu 0 až (počet volných políček - 1)
+4. Vrátí souřadnice náhodně vybraného volného políčka
+
+**Algoritmus `addRandomTile()`:**
+1. Zavolá `getRandomFreeTile()` pro získání náhodné souřadnice
+2. Vygeneruje náhodné číslo v rozsahu 0-9
+3. S pravděpodobností **90%** (hodnoty 0-8) vloží hodnotu **2**
+4. S pravděpodobností **10%** (hodnota 9) vloží hodnotu **4**
+
+
+**Detekce změny desky:**
+V metodě `move()` se stav desky před a po pohybu porovná pomocí `std::memcmp()`. Nové políčko se přidá pouze pokud se stav změnil:
+```cpp
+if (std::memcmp(temp, grid, sizeof(temp)) != 0) {
+    addRandomTile();
+}
+```
+
+**Generátor náhodných čísel:**
+- Využívá `std::mt19937` (Mersenne Twister) - kvalitní pseudonáhodný generátor
+- Inicializován pomocí `std::random_device` pro nedeterministickou seed hodnotu
+- Distribuce `std::uniform_int_distribution` zajišťuje rovnoměrné rozložení
+
+---
 ## 3. Implementace
 
 ### 3.1 Architektura aplikace
 
-### 3.2 Třída `Board`
-**Účel:**
+Aplikace je rozdělena do tří hlavních modulů podle vzoru MVC:
+```
+CPP_2048/
+├── src/
+│   ├── main.cpp
+│   ├── model/
+│   │   ├── Board.h                 # Hlavička 
+│   │   └── Board.cpp               # Implementace herní logiky
+│   ├── view/
+│   │   ├── View.h
+│   │   └── View.cpp                # Vykreslování do konzole
+│   └── controller/
+│       ├── GameController.h
+│       └── GameController.cpp      # Řízení hry
+└── tests/
+    ├── test_board.cpp              # Unit testy
+    ├── catch.hpp                   # Catch2 framework
+    └── catch.cpp
+```
 
-**Hlavní atributy:**
-- `grid[SIZE][SIZE]` - herní pole
-- `score` - skóre hráče
-- `gameWon` - flag pro výhru
+**Tok dat:**
+1. `GameController` čte vstup od hráče
+2. Volá metody `Board` pro změnu stavu
+3. `View` vykresluje aktuální stav `Board`
 
-**Hlavní metody:**
-- `move(Direction dir)` - [popis]
-- `moveRight()` - [popis]
-- `rotateClockwise()` - [popis]
-- `mergeRight()` - [popis]
-- `isGameOver()` - [popis]
+### 3.2 Třída `Board` (Model)
 
-### 3.3 Třída `View`
-**Účel:**
+**Účel:** Reprezentuje herní desku a obsahuje veškerou herní logiku.
 
-**Hlavní metody:**
-- `render(const Board& board)` - [popis]
-- `gameStart()` - [popis]
-- `gameOver()` - [popis]
+**Soukromé atributy:**
+- `int grid[SIZE][SIZE]` - 2D pole reprezentující herní desku (4×4)
+- `int score` - aktuální skóre hráče
+- `bool gameWon` - flag indikující dosažení hodnoty 2048
+- `std::random_device rd` - zdroj náhodnosti pro inicializaci generátoru
+- `std::mt19937 gen` - Mersenne Twister generátor náhodných čísel
 
-### 3.4 Třída `GameController`
-**Účel:**
+**Veřejné metody - Herní logika:**
+- `void move(Direction dir)` - Provede tah v daném směru (viz algoritmus 2.1)
+- `bool isGameOver() const` - Detekuje konec hry (viz algoritmus 2.3)
+- `bool isGameWon() const` - Vrací true pokud bylo dosaženo 2048
 
-**Hlavní metody:**
-- `run()` - 
-- `handleInput()` - [
+**Veřejné metody - Přístup k datům:**
+- `int getCell(int row, int col) const` - Vrátí hodnotu políčka na pozici [row, col]
+- `int getScore() const` - Vrátí aktuální skóre
+- `int getSize() const` - Vrátí velikost desky (konstanta 4)
+
+**Soukromé pomocné metody:**
+- `void moveRight()` - Základní pohyb doprava (viz algoritmus 2.2)
+- `void compressRight()` - Komprese políček doprava
+- `void mergeRight()` - Sloučení stejných hodnot
+- `void rotateClockwise()` - Rotace desky o 90° po směru hodinových ručiček
+- `void rotateCounterClockwise()` - Rotace desky o 90° proti směru
+- `void addRandomTile()` - Přidá náhodné políčko (2 nebo 4)
+- `std::pair<int,int> getRandomFreeTile()` - Najde náhodné volné políčko (viz algoritmus 2.4)
+- `int getRandomNumber(int max)` - Generuje náhodné číslo v rozsahu [0, max]
+
+**Testovací metody:**
+- `void setCell(int row, int col, int value)` - Nastaví hodnotu políčka (pouze pro testy)
+- `void setGrid(int newGrid[4][4])` - Nastaví celou desku (pouze pro testy)
+- `void clearGrid()` - Vymaže desku (pouze pro testy)
+
+### 3.3 Třída `View` (View)
+
+**Účel:** Zodpovídá za vykreslování herního stavu do konzole.
+
+**Veřejné metody:**
+- `void render(const Board& board) const` - Vykreslí aktuální stav herní desky
+  - Dynamicky vypočítává šířku políček podle největší hodnoty
+  - Používá ASCII znaky pro ohraničení (`-`, `|`)
+  
+- `void gameStart() const` - Zobrazí úvodní ASCII art s názvem hry (logo "2048")
+
+- `void gameOver() const` - Zobrazí ASCII art "Game Over" při prohře
+
+- `void invalidInput() const` - Zobrazí chybovou zprávu při neplatném vstupu
+
+### 3.4 Třída `GameController` (Controller)
+
+**Účel:** Řídí hlavní herní smyčku a zpracovává vstupy od hráče.
+
+**Soukromé atributy:**
+- `Board board` - Instance herní desky
+- `View view` - Instance zobrazovací vrstvy
+- `bool running` - Flag určující, zda hra běží
+
+**Veřejné metody:**
+- `void run()` - Hlavní herní smyčka:
+  1. Zobrazí uvítací obrazovku
+  2. Opakovaně vykresluje stav a čte vstupy
+  3. Kontroluje výhru/prohru
+  4. Ukončí hru při splnění podmínek
+
+- `void handleInput()` - Zpracování vstupu od hráče:
+  - `W/w` - pohyb nahoru
+  - `S/s` - pohyb dolů
+  - `A/a` - pohyb doleva
+  - `D/d` - pohyb doprava
+  - `Q/q` - ukončení hry
+  - Ostatní - zobrazí chybovou zprávu
 
 ---
 
