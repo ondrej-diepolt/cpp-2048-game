@@ -11,6 +11,21 @@
 
 Projekt se zaměřuje na implemetaci známé hry 2048 v jazyce C++ a byl vypracován v rámci předmětu B6B36PCC na Fakultě elektrotechnické ČVUT.
 
+### 1.1 Cíl hry
+Hráč pohybuje políčky na herní desce o velikosti 4×4 doprava, doleva nahoru nebo dolů.
+Při každém tahu se všechna políčka posouvají v daném směru a políčka se stejnou hodnotou se slučují do jednoho s dvojnásobnou hodnotou.
+Cílem je dosáhnout políčka s hodnotou **2048**.
+
+### 1.2 Architektura
+Hra využívá návrhový vzor **Model-View-Controller (MVC)**:
+- **Model** (`Board`) - reprezentuje herní desku, uchovává stav hry a implementuje herní logiku
+- **View** (`View`) - zodpovídá za vykreslování herního stavu do konzole
+- **Controller** (`GameController`) - řídí průběh hry a zpracovává vstupy od hráče
+
+### 1.3 Technologie
+- Jazyk: **C++20**
+- Build systém: **CMake**
+- Testovací framework: **Catch2** (v3.4.0)
 
 ---
 
@@ -18,9 +33,71 @@ Projekt se zaměřuje na implemetaci známé hry 2048 v jazyce C++ a byl vypraco
 
 ### 2.1 Algoritmus pohybu
 
+Pohyb políček ve hře 2048 je implementován pomocí **rotace herní desky** a základního pohybu doprava. Tento přístup redukuje čtyři směry pohybu (nahoru, dolů, doleva, doprava) na jednu základní operaci.
+
+**Princip:**
+- Všechny směry pohybu se převádějí na pohyb doprava pomocí rotací
+- **UP** (nahoru): otočit desku o 90° doprava → posun doprava → otočit zpět o 90° doleva
+- **DOWN** (dolů): otočit desku o 90° doleva → posun doprava → otočit zpět o 90° doprava
+- **LEFT** (doleva): otočit desku o 180° → posun doprava → otočit zpět o 180°
+- **RIGHT** (doprava): přímo posun doprava (bez rotace)
+
+**Implementace rotace:**
+```cpp
+// Rotace po směru hodinových ručiček
+void Board::rotateClockwise() {
+    temp[j][SIZE - 1 - i] = grid[i][j];
+}
+
+// Rotace proti směru hodinových ručiček
+void Board::rotateCounterClockwise() {
+    temp[SIZE - 1 - j][i] = grid[i][j];
+}
+
 ### 2.2 Algoritmus slučování (merge)
 
+Pohyb doprava se skládá ze tří kroků:
+1. **Komprese** - posun všech nenulových hodnot doprava
+2. **Slučování** - spojení sousedních políček se stejnou hodnotou
+3. **Opětovná komprese** - zaplnění mezer vzniklých slučováním
+
+**Krok 1 - Komprese doprava (`compressRight`):**
+- Projde každý řádek zprava doleva
+- Nenulové hodnoty přesune na pravý okraj
+- Zachovává pořadí políček
+
+**Krok 2 - Slučování (`mergeRight`):**
+- Projde každý řádek zprava doleva
+- Pokud jsou dvě sousední políčka stejná, sloučí je
+- Sloučené políčko má dvojnásobnou hodnotu
+- Přidá hodnotu sloučeného políčka ke skóre
+- Kontroluje dosažení hodnoty 2048 (výhra)
+
+**Krok 3 - Opětovná komprese:**
+- Po slučování mohou vzniknout mezery (nuly)
+- Opětovná komprese posune hodnoty znovu doprava
+
+**Příklad na jednom konkrétním řádku (moveRight):**
+```
+Vstup:        [2, 0, 2, 4]
+Komprese:     [0, 2, 2, 4]
+Slučování:    [0, 0, 4, 4]  (skóre +2)
+Komprese:     [0, 0, 4, 4]
+```
+
 ### 2.3 Detekce konce hry
+
+Hra končí, buď vítězstvím(na Board je číslo 2048) když není možné provést žádný platný tah. 
+
+Algoritmus `isGameOver()` kontroluje:
+
+1. **Existence prázdných políček** - pokud existuje políčko s hodnotou 0, hra pokračuje
+2. **Možnost horizontálního slučování** - kontrola sousedních políček v řádcích
+3. **Možnost vertikálního slučování** - kontrola sousedních políček ve sloupcích
+
+Hra končí prohrou pouze pokud:
+- Deska je plně zaplněná (žádné nuly)
+- **A zároveň** není možné sloučit žádné dva sousední políčka(žádný tah není možný)
 
 ### 2.4 Generování náhodných políček
 
@@ -106,6 +183,8 @@ Zobrazí nápovědu s ovládáním hry a popisem pravidel.
 
 ## 6. Ovládání aplikace
 
+Hra není dělána v RAW módu z důvodů limitace zadání práce, kde je výslovně řečeno: 
+"Nepoužívá váš kód nepřenosné knihovny (Například POSIX, Win32, filesystem)"
 ### Herní ovládání
 - `W` / `w` - Pohyb nahoru
 - `S` / `s` - Pohyb dolů
