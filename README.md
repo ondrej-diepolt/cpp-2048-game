@@ -12,7 +12,7 @@
 Projekt se zaměřuje na implemetaci známé hry 2048 v jazyce C++ a byl vypracován v rámci předmětu B6B36PCC na Fakultě elektrotechnické ČVUT.
 
 ### 1.1 Cíl hry
-Hráč pohybuje políčky na herní desce o velikosti 4×4 doprava, doleva nahoru nebo dolů.
+Hráč pohybuje políčky na herní desce o velikosti 4×4 doprava, doleva, nahoru nebo dolů.
 Při každém tahu se všechna políčka posouvají v daném směru a políčka se stejnou hodnotou se slučují do jednoho s dvojnásobnou hodnotou.
 Cílem je dosáhnout políčka s hodnotou **2048**.
 
@@ -53,6 +53,7 @@ void Board::rotateClockwise() {
 void Board::rotateCounterClockwise() {
     temp[SIZE - 1 - j][i] = grid[i][j];
 }
+```
 
 ### 2.2 Algoritmus slučování (merge)
 
@@ -78,12 +79,11 @@ Pohyb doprava se skládá ze tří kroků:
 - Opětovná komprese posune hodnoty znovu doprava
 
 **Příklad na jednom konkrétním řádku (moveRight):**
-```
+z
 Vstup:        [2, 0, 2, 4]
 Komprese:     [0, 2, 2, 4]
 Slučování:    [0, 0, 4, 4]  (skóre +2)
 Komprese:     [0, 0, 4, 4]
-```
 
 ### 2.3 Detekce konce hry
 
