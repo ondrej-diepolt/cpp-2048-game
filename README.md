@@ -376,6 +376,8 @@ Všechny testy jsou spustitelné příkazem:
 ./run_tests
 ```
 
+**Poznámka:** Vzhledem k náhodnému generování políček ve hře 2048 nejsou použity deterministické testovací vstupy, ale unit testy na kontrolovaných stavech desky.
+
 ### 7.2 Popis testů
 
 Program obsahuje **10 automatických testů**, které ověřují následující funkčnost:
