@@ -13,13 +13,9 @@ View::View() {
 void View::render(const Board& board) const {
     int size = board.getSize();
 
-    #ifdef _WIN32
-        system("cls");
-    #else
-        system("clear");
-    #endif
 
-    std::cout << std::endl;
+    std::cout << "\033[2J\033[H" << std::flush;
+
     std::cout << "Score: " << board.getScore() << "\n\n";
 
     size_t max_length = 0;
@@ -75,25 +71,25 @@ void View::invalidInput() const{
 
 void View::gameStart()const {
     std::cout << "\n";
-    // std::cout << " .─────.   .────.      .───.    .─────. "  << "\n";
-    // std::cout << "╱ ,─.   ╲ ╱  ..  ╲    ╱ .  │   ╱  .─.  ╲"  << "\n";
-    // std::cout << "'─'  │  │.  ╱  ╲  .  ╱ ╱│  │  │   ╲_.' ╱"  << "\n";
-    // std::cout << "   .'  ╱ │  │  '  │ ╱ ╱ │  │_  ╱  .─. '."  << "\n";
-    // std::cout << " .'  ╱__ '  ╲  ╱  '╱  '─'    ││  │   │  │"  << "\n";
-    // std::cout << "│       │ ╲  `'  ╱ `────│  │─' ╲  '─'  ╱"  << "\n";
-    // std::cout << "`───────'  `───''       `──'    `────''"  << "\n";
+    std::cout << " .─────.   .────.      .───.    .─────. "  << "\n";
+    std::cout << "╱ ,─.   ╲ ╱  ..  ╲    ╱ .  │   ╱  .─.  ╲"  << "\n";
+    std::cout << "'─'  │  │.  ╱  ╲  .  ╱ ╱│  │  │   ╲_.' ╱"  << "\n";
+    std::cout << "   .'  ╱ │  │  '  │ ╱ ╱ │  │_  ╱  .─. '."  << "\n";
+    std::cout << " .'  ╱__ '  ╲  ╱  '╱  '─'    ││  │   │  │"  << "\n";
+    std::cout << "│       │ ╲  `'  ╱ `────│  │─' ╲  '─'  ╱"  << "\n";
+    std::cout << "`───────'  `───''       `──'    `────''"  << "\n";
 
 }
 
 void View::gameOver()const {
-    //Font: BIG https://patorjk.com/software/taag/#p=display&f=Big&t=Game+Over&x=none&v=4&h=4&w=80&we=false
-    // std::cout << "\n";
-    // std::cout << "  _____                         ____"  << "\n";
-    // std::cout << " ╱ ____│                       ╱ __ ╲"  << "\n";
-    // std::cout << "│ │  __  __ _ _ __ ___   ___  │ │  │ │_   _____ _ __"  << "\n";
-    // std::cout << "│ │ │_ │╱ _` │ '_ ` _ ╲ ╱ _ ╲ │ │  │ ╲ ╲ ╱ ╱ _ ╲ '__│"  << "\n";
-    // std::cout << "│ │__│ │ (_│ │ │ │ │ │ │  __╱ │ │__│ │╲ V ╱  __╱ │"  << "\n";
-    // std::cout << " ╲_____│╲__,_│_│ │_│ │_│╲___│  ╲____╱  ╲_╱ ╲___│_│"  << "\n";
-    // std::cout << ""  << "\n";
+    // Font: BIG https://patorjk.com/software/taag/#p=display&f=Big&t=Game+Over&x=none&v=4&h=4&w=80&we=false
+     std::cout << "\n";
+     std::cout << "  _____                         ____"  << "\n";
+     std::cout << " ╱ ____│                       ╱ __ ╲"  << "\n";
+     std::cout << "│ │  __  __ _ _ __ ___   ___  │ │  │ │_   _____ _ __"  << "\n";
+     std::cout << "│ │ │_ │╱ _` │ '_ ` _ ╲ ╱ _ ╲ │ │  │ ╲ ╲ ╱ ╱ _ ╲ '__│"  << "\n";
+     std::cout << "│ │__│ │ (_│ │ │ │ │ │ │  __╱ │ │__│ │╲ V ╱  __╱ │"  << "\n";
+     std::cout << " ╲_____│╲__,_│_│ │_│ │_│╲___│  ╲____╱  ╲_╱ ╲___│_│"  << "\n";
+     std::cout << ""  << "\n";
 
 }

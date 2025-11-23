@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.00)
+cmake_minimum_required(VERSION 3.10)
 project(CPP_2048)
 
 set(CMAKE_CXX_STANDARD 20)
