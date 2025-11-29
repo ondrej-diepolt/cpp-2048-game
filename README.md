@@ -112,8 +112,8 @@ Po každém platném tahu (kdy se stav desky změní) se na náhodné volné pol
 **Algoritmus `addRandomTile()`:**
 1. Zavolá `getRandomFreeTile()` pro získání náhodné souřadnice
 2. Vygeneruje náhodné číslo v rozsahu 0-9
-3. S pravděpodobností **90%** (hodnoty 0-8) vloží hodnotu **2**
-4. S pravděpodobností **10%** (hodnota 9) vloží hodnotu **4**
+3. S pravděpodobností **90%** (9 z 10 hodnot) vloží hodnotu **2**
+4. S pravděpodobností **10%** (1 z 10 hodnot) vloží hodnotu **4**
 
 
 **Detekce změny desky:**
