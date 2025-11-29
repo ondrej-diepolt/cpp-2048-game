@@ -140,7 +140,7 @@ CPP_2048/
 ├── src/
 │   ├── main.cpp
 │   ├── model/
-│   │   ├── Board.h                 # Hlavička 
+│   │   ├── Board.h
 │   │   └── Board.cpp               # Implementace herní logiky
 │   ├── view/
 │   │   ├── View.h
