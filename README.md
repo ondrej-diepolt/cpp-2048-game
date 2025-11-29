@@ -3,7 +3,7 @@
 **Autor:** Ondřej Diepolt 
 **Předmět:** B6B36PCC - Programování v C/C++  
 **Semestrální práce**  
-**Last commit:** **Last commit:** [2ad30723](https://gitlab.fel.cvut.cz/diepoond/b6b36pcc-semestralni-prace/-/commit/2ad30723)
+**Last commit:** [69cea365](https://gitlab.fel.cvut.cz/diepoond/b6b36pcc-semestralni-prace/-/commit/69cea365)
 
 ---
 
