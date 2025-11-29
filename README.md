@@ -3,7 +3,7 @@
 **Autor:** Ondřej Diepolt 
 **Předmět:** B6B36PCC - Programování v C/C++  
 **Semestrální práce**  
-**Last commit:** `07f37672`
+**Last commit:** `8490aeb2`
 
 ---
 
