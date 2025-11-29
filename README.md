@@ -1,4 +1,4 @@
-# 2048 Hra
+# Hra 2048 - Dokumentace
 
 **Autor:** Ondřej Diepolt 
 **Předmět:** B6B36PCC - Programování v C/C++  
