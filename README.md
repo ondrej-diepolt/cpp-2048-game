@@ -242,8 +242,11 @@ CPP_2048/
 
 - **C++20 kompilátor** (GCC, Clang, MSVC nebo jiný)
 - **CMake** verze 3.0 nebo vyšší
+- **UTF-8 terminál** - program používá Unicode box-drawing znaky pro vykreslování
 
 **Poznámka:** Program NENÍ implementován v raw módu z důvodu omezení zadání - nelze používat nepřenosné knihovny (POSIX). Proto je nutné po každém tahu stisknout **ENTER**.
+
+**Poznámka pro Windows:** Program byl vyvíjen pro Unix/Linux prostředí. Pro spuštění na Windows je doporučeno použít **WSL (Windows Subsystem for Linux)**, protože nativní Windows CMD/PowerShell nemusí správně zobrazovat použité Unicode znaky.
 
 ### 4.2 Kompilace
 ```bash
