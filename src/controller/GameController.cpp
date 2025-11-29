@@ -10,11 +10,10 @@ GameController::GameController() : running(true), board(), view() {
 }
 
 void GameController::run() {
-    view.gameStart();
     while (running) {
         view.render(board);
         if (board.isGameWon()) {
-            std::cout << "Game Won" << std::endl;
+            view.gameWon();
             running = false;
             break;
         }

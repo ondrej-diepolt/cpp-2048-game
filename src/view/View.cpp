@@ -69,18 +69,6 @@ void View::invalidInput() const{
     std::cout << "Use WASD for movements" << "\n";
 }
 
-void View::gameStart()const {
-    std::cout << "\n";
-    std::cout << " .─────.   .────.      .───.    .─────. "  << "\n";
-    std::cout << "╱ ,─.   ╲ ╱  ..  ╲    ╱ .  │   ╱  .─.  ╲"  << "\n";
-    std::cout << "'─'  │  │.  ╱  ╲  .  ╱ ╱│  │  │   ╲_.' ╱"  << "\n";
-    std::cout << "   .'  ╱ │  │  '  │ ╱ ╱ │  │_  ╱  .─. '."  << "\n";
-    std::cout << " .'  ╱__ '  ╲  ╱  '╱  '─'    ││  │   │  │"  << "\n";
-    std::cout << "│       │ ╲  `'  ╱ `────│  │─' ╲  '─'  ╱"  << "\n";
-    std::cout << "`───────'  `───''       `──'    `────''"  << "\n";
-
-}
-
 void View::gameOver()const {
     // Font: BIG https://patorjk.com/software/taag/#p=display&f=Big&t=Game+Over&x=none&v=4&h=4&w=80&we=false
      std::cout << "\n";
@@ -91,5 +79,15 @@ void View::gameOver()const {
      std::cout << "│ │__│ │ (_│ │ │ │ │ │ │  __╱ │ │__│ │╲ V ╱  __╱ │"  << "\n";
      std::cout << " ╲_____│╲__,_│_│ │_│ │_│╲___│  ╲____╱  ╲_╱ ╲___│_│"  << "\n";
      std::cout << ""  << "\n";
+
+}
+
+void View::gameWon()const {
+    std::cout << "   _____                       __          __           \n";
+    std::cout << "  / ____|                      \\ \\        / /           \n";
+    std::cout << " | |  __  __ _ _ __ ___   ___   \\ \\  /\\  / /__  _ __   \n";
+    std::cout << " | | |_ |/ _` | '_ ` _ \\ / _ \\   \\ \\/  \\/ / _ \\| '_ \\  \n";
+    std::cout << " | |__| | (_| | | | | | |  __/    \\  /\\  / (_) | | | | \n";
+    std::cout << "  \\_____|\\__,_|_| |_| |_|\\___|     \\/  \\/ \\___/|_| |_| \n";
 
 }

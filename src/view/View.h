@@ -13,7 +13,7 @@ public:
     void render(const Board& board) const;
     void invalidInput() const;
     void gameOver() const;
-    void gameStart() const;
+    void gameWon()const;
 };
 
 

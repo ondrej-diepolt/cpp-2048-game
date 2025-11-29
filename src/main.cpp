@@ -16,6 +16,7 @@ int main(int argc, char* argv[]) {
             std::cout << "  A/a - Move left\n";
             std::cout << "  D/d - Move right\n";
             std::cout << "  Q/q - Quit game\n";
+            std::cout << "Press Enter after each move to confirm\n";
             return 0;
         }
     }
