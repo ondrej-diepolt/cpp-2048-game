@@ -3,7 +3,7 @@
 **Autor:** Ondřej Diepolt 
 **Předmět:** B6B36PCC - Programování v C/C++  
 **Semestrální práce**  
-**Last commit:** [2bc4a2b7](https://gitlab.fel.cvut.cz/diepoond/b6b36pcc-semestralni-prace/-/commit/2bc4a2b7)
+**Last commit:** [67cc8ea1](https://gitlab.fel.cvut.cz/diepoond/b6b36pcc-semestralni-prace/-/commit/67cc8ea1)
 
 ---
 
@@ -462,7 +462,6 @@ Program **není implementován v raw módu** terminálu z důvodu omezení zadá
 Program byl primárně vyvíjen a testován na **Unix/Linux** systému. I když využívá pouze standardní C++ knihovny, důkladné testování na Windows nebylo provedeno.
 
 ### 8.3 Možná vylepšení
-- **Barevné políčka** - různé barvy pro různé hodnoty (např. pomocí ANSI escape sekvencí)
 - **Historie tahů** - možnost vrátit více tahů zpět (undo)
 - **Uložení hry** - ukládání a načítání rozehrané hry ze souboru
 ---
