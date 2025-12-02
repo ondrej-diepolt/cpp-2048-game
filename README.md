@@ -1,9 +1,9 @@
-# 2048 Hra
+# Hra 2048 - Dokumentace
 
 **Autor:** Ondřej Diepolt 
 **Předmět:** B6B36PCC - Programování v C/C++  
 **Semestrální práce**  
-**Git commit:** ``
+**Last commit:** [2bc4a2b7](https://gitlab.fel.cvut.cz/diepoond/b6b36pcc-semestralni-prace/-/commit/2bc4a2b7)
 
 ---
 
@@ -112,8 +112,8 @@ Po každém platném tahu (kdy se stav desky změní) se na náhodné volné pol
 **Algoritmus `addRandomTile()`:**
 1. Zavolá `getRandomFreeTile()` pro získání náhodné souřadnice
 2. Vygeneruje náhodné číslo v rozsahu 0-9
-3. S pravděpodobností **90%** (hodnoty 0-8) vloží hodnotu **2**
-4. S pravděpodobností **10%** (hodnota 9) vloží hodnotu **4**
+3. S pravděpodobností **90%** (9 z 10 hodnot) vloží hodnotu **2**
+4. S pravděpodobností **10%** (1 z 10 hodnot) vloží hodnotu **4**
 
 
 **Detekce změny desky:**
@@ -140,7 +140,7 @@ CPP_2048/
 ├── src/
 │   ├── main.cpp
 │   ├── model/
-│   │   ├── Board.h                 # Hlavička 
+│   │   ├── Board.h
 │   │   └── Board.cpp               # Implementace herní logiky
 │   ├── view/
 │   │   ├── View.h
@@ -242,8 +242,11 @@ CPP_2048/
 
 - **C++20 kompilátor** (GCC, Clang, MSVC nebo jiný)
 - **CMake** verze 3.0 nebo vyšší
+- **UTF-8 terminál** - program používá Unicode box-drawing znaky pro vykreslování
 
 **Poznámka:** Program NENÍ implementován v raw módu z důvodu omezení zadání - nelze používat nepřenosné knihovny (POSIX). Proto je nutné po každém tahu stisknout **ENTER**.
+
+**Poznámka pro Windows:** Program byl vyvíjen pro Unix/Linux prostředí. Pro spuštění na Windows je doporučeno použít **WSL (Windows Subsystem for Linux)**, protože nativní Windows CMD/PowerShell nemusí správně zobrazovat použité Unicode znaky.
 
 ### 4.2 Kompilace
 ```bash
